@@ -1,5 +1,7 @@
 package ru.yandex.practicum;
 
+import java.util.Objects;
+
 public class Coach {
 
     //фамилия
@@ -26,6 +28,22 @@ public class Coach {
     public String getMiddleName() {
         return middleName;
     }
+
+    @Override
+    public boolean equals(Object o){
+        if (this == o) return true;
+        if (!(o instanceof Coach)) return false;
+        Coach coach = (Coach) o;
+        return Objects.equals(this.surname, coach.getSurname()) &&
+                Objects.equals(this.name, coach.getName()) &&
+                Objects.equals(this.middleName, coach.getMiddleName());
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(surname, name, middleName);
+    }
+
 
     @Override
     public String toString(){

@@ -4,7 +4,7 @@ import java.util.*;
 
 public class Timetable {
 
-    private HashMap<DayOfWeek, TreeMap<TimeOfDay, ArrayList<TrainingSession>>> timetable = new HashMap<>();
+    private final HashMap<DayOfWeek, TreeMap<TimeOfDay, ArrayList<TrainingSession>>> timetable = new HashMap<>();
 
     public void addNewTrainingSession(TrainingSession trainingSession) {
 
@@ -36,6 +36,39 @@ public class Timetable {
                 return timetable.get(dayOfWeek).get(timeOfDay);
         }
         return List.of();
+    }
+
+    public List<Counter> getCountByCoaches(){
+
+        HashMap<Coach, Integer> numOfTrainingsPerCoach = new HashMap<>();
+
+        Set<DayOfWeek> dayOfWeekSet = timetable.keySet();
+
+        for (DayOfWeek dayOfWeek: dayOfWeekSet){
+            Set<TimeOfDay> timeOfDaySet = timetable.get(dayOfWeek).keySet();
+
+            for (TimeOfDay timeOfDay : timeOfDaySet){
+                for (TrainingSession trainingSession :timetable.get(dayOfWeek).get(timeOfDay)){
+
+                    if (!(numOfTrainingsPerCoach.containsKey(trainingSession.getCoach()))){
+                        numOfTrainingsPerCoach.put(trainingSession.getCoach(), 1);
+                    } else {
+                        numOfTrainingsPerCoach.put(trainingSession.getCoach(),
+                                numOfTrainingsPerCoach.get(trainingSession.getCoach())+1);
+                    }
+               }
+            }
+        }
+
+        List<Counter> counters = new ArrayList<>();
+        
+        for (Map.Entry<Coach, Integer> pair : numOfTrainingsPerCoach.entrySet()){
+            counters.add(new Counter(pair.getKey(), pair.getValue()));
+        }
+
+        counters.sort(Collections.reverseOrder());
+
+        return counters;
     }
 
 }
