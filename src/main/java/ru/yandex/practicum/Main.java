@@ -1,19 +1,46 @@
 package ru.yandex.practicum;
 
+import java.sql.Time;
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.NavigableSet;
+import java.util.TreeMap;
+
 // Press Shift twice to open the Search Everywhere dialog and type `show whitespaces`,
 // then press Enter. You can now see whitespace characters in your code.
 public class Main {
     public static void main(String[] args) {
-        // Press Alt+Enter with your caret at the highlighted text to see how
-        // IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Group group = new Group("Yoga", Age.ADULT, 60);
+        Coach coach = new Coach("Ежиков", "Александр", "Петрович");
+        TimeOfDay time = new TimeOfDay(10, 0);
+        TrainingSession trainingSession1 = new TrainingSession(group, coach, DayOfWeek.MONDAY, time);
+        Timetable timetable = new Timetable();
+        timetable.addNewTrainingSession(trainingSession1);
 
-        // Press Shift+F10 or click the green arrow button in the gutter to run the code.
-        for (int i = 1; i <= 5; i++) {
+        Group group1 = new Group("BJJ", Age.CHILD, 120);
+        Coach coach1 = new Coach("Антонов", "Владислав", "Антонович");
+        TimeOfDay time1 = new TimeOfDay(16, 0);
+        TrainingSession trainingSession2 = new TrainingSession(group1, coach1, DayOfWeek.TUESDAY, time1);
+        timetable.addNewTrainingSession(trainingSession2);
 
-            // Press Shift+F9 to start debugging your code. We have set one breakpoint
-            // for you, but you can always add more by pressing Ctrl+F8.
-            System.out.println("i = " + i);
+        for (TrainingSession trainingSession: timetable.getTrainingSessionsForDayAndTime(DayOfWeek.TUESDAY, new TimeOfDay(16,0))){
+            System.out.println(trainingSession);
         }
+
+//        NavigableSet<TimeOfDay> timeOfDays = timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY).navigableKeySet();
+//        TreeMap<TimeOfDay, ArrayList<TrainingSession>> treeMap = timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY);
+//
+//
+//        for (TimeOfDay timeN: timeOfDays){
+//            System.out.println(timeN);
+//            for (TrainingSession trainingSession : treeMap.get(timeN)){
+//                System.out.println(trainingSession);
+//            }
+//        }
+
+
+
+
+
     }
 }
