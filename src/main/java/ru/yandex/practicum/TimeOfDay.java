@@ -1,0 +1,53 @@
+package ru.yandex.practicum;
+
+import java.util.Objects;
+
+public class TimeOfDay implements Comparable<TimeOfDay> {
+
+    //часы (от 0 до 23)
+    private int hours;
+    //минуты (от 0 до 59)
+    private int minutes;
+
+    public TimeOfDay(int hours, int minutes) {
+        this.hours = hours;
+        this.minutes = minutes;
+    }
+
+    public int getHours() {
+        return hours;
+    }
+
+    public int getMinutes() {
+        return minutes;
+    }
+
+    @Override
+    public int compareTo(TimeOfDay o) {
+        int cmp = Integer.compare(hours, o.getHours());
+        if (cmp != 0) return cmp;
+
+        return Integer.compare(minutes, o.getMinutes());
+    }
+
+    @Override
+    public String toString(){
+        return hours + ":" + minutes;
+    }
+
+
+
+    @Override
+    public boolean equals(Object o){
+        if (this == o) return true;
+        if (! (o instanceof TimeOfDay)) return false;
+        TimeOfDay day = (TimeOfDay) o;
+        return hours == day.getHours() && minutes == day.getMinutes();
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(hours, minutes);
+    }
+
+}
