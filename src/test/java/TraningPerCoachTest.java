@@ -23,7 +23,6 @@ public class TraningPerCoachTest {
         timetable.addNewTrainingSession(trainingSession2);
 
         Assert.assertEquals(2, timetable.getCountByCoaches().size());
-
     }
 
     @Test
@@ -74,7 +73,6 @@ public class TraningPerCoachTest {
         Assert.assertEquals(coach3, timetable.getCountByCoaches().get(0).getCoach());
         Assert.assertEquals(coach1, timetable.getCountByCoaches().get(1).getCoach());
         Assert.assertEquals(coach, timetable.getCountByCoaches().get(2).getCoach());
-
     }
 
 }

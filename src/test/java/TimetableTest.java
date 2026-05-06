@@ -38,10 +38,6 @@ public class TimetableTest {
         }
 
         Assert.assertEquals(0, numberOfTrainingsOnTuesday);
-
-
-        //Проверить, что за понедельник вернулось одно занятие
-        //Проверить, что за вторник не вернулось занятий
     }
 
     @Test
@@ -99,10 +95,6 @@ public class TimetableTest {
         }
 
         Assert.assertEquals(0, numberOfTrainningsOnTuesday);
-
-        // Проверить, что за понедельник вернулось одно занятие
-        // Проверить, что за четверг вернулось два занятия в правильном порядке: сначала в 13:00, потом в 20:00
-        // Проверить, что за вторник не вернулось занятий
     }
 
     @Test
@@ -123,9 +115,6 @@ public class TimetableTest {
         List<TrainingSession> numberOfTrainningsOnTuesday =
                 timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY, new TimeOfDay(14,0));
         Assert.assertEquals(0, numberOfTrainningsOnTuesday.size());
-
-        //Проверить, что за понедельник в 13:00 вернулось одно занятие
-        //Проверить, что за понедельник в 14:00 не вернулось занятий
     }
 
 }
